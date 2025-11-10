@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aeroplane Revenue System - Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>✈️ Aeroplane Revenue System</h1>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="result-container">
+            <h2>Revenue Calculation Results</h2>
+            
+            <!-- Flight Summary -->
+            <div class="summary-card">
+                <h3>Flight Summary</h3>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span class="summary-label">Aircraft Type:</span>
+                        <span class="summary-value">{{ data.aircraft_type }}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Distance:</span>
+                        <span class="summary-value">{{ data.distance }} km</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Total Passengers:</span>
+                        <span class="summary-value">{{ data.total_passengers }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Passenger Breakdown -->
+            <div class="breakdown-card">
+                <h3>Passenger Breakdown</h3>
+                <table class="revenue-table">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Passengers</th>
+                            <th>Revenue (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Economy Class</td>
+                            <td>{{ data.economy.passengers }}</td>
+                            <td>₹{{ "{:,.2f}".format(data.economy.revenue) }}</td>
+                        </tr>
+                        <tr>
+                            <td>Business Class</td>
+                            <td>{{ data.business.passengers }}</td>
+                            <td>₹{{ "{:,.2f}".format(data.business.revenue) }}</td>
+                        </tr>
+                        <tr>
+                            <td>First Class</td>
+                            <td>{{ data.first_class.passengers }}</td>
+                            <td>₹{{ "{:,.2f}".format(data.first_class.revenue) }}</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td><strong>Base Revenue Total</strong></td>
+                            <td><strong>{{ data.total_passengers }}</strong></td>
+                            <td><strong>₹{{ "{:,.2f}".format(data.base_revenue) }}</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- Adjustments -->
+            {% if data.adjustments %}
+            <div class="adjustments-card">
+                <h3>Adjustments Applied</h3>
+                <table class="adjustments-table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Percentage</th>
+                            <th>Amount (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for adjustment in data.adjustments %}
+                        <tr>
+                            <td>{{ adjustment.type }}</td>
+                            <td>{{ adjustment.description }}</td>
+                            <td>{{ adjustment.percentage }}</td>
+                            <td class="{% if adjustment.amount > 0 %}positive{% else %}negative{% endif %}">
+                                {% if adjustment.amount > 0 %}+{% endif %}₹{{ "{:,.2f}".format(adjustment.amount) }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="adjustments-card">
+                <h3>Adjustments Applied</h3>
+                <p class="no-adjustments">No adjustments were applied to this flight.</p>
+            </div>
+            {% endif %}
+
+            <!-- Final Revenue -->
+            <div class="final-revenue-card">
+                <div class="final-revenue-content">
+                    <h3>Final Total Revenue</h3>
+                    <div class="final-amount">
+                        ₹{{ "{:,.2f}".format(data.final_revenue) }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">Calculate Another Flight</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Aeroplane Revenue System. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
